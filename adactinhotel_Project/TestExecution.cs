@@ -1,16 +1,72 @@
-﻿using Maju_Automation;
+using Maju_Automation;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 using System;
 using System.Threading;
+using System.Windows.Forms;
 
 namespace adactinhotel_Project
 {
+
     [TestClass]
     public class TestExecution
     {
+        public TestContext TestContext { get; set; }
+
+
         LoginPage loginPage = new LoginPage();
+
+        [AssemblyInitialize]
+        public static void AssemblyInit(TestContext context)
+        {
+            MessageBox.Show("Assembly Init Executed");
+            Assert.AreEqual(1, 1);
+        }
+
+        // Runs once after all tests in the assembly have finished
+
+        [AssemblyCleanup]
+        public static void AssemblyCleanup()
+        {
+            MessageBox.Show("Assembly Cleanup Executed");
+            Assert.AreEqual(1, 1);
+        }
+
+
+        [ClassInitialize]
+        public static void ClassInit(TestContext context)
+        {
+            MessageBox.Show("Class Init Executed");
+        }
+
+        // Runs once after all tests in this class
+        [ClassCleanup]
+        public static void ClassCleanup()
+        {
+            MessageBox.Show("Class Cleanup Executed");
+        }
+
+        // Runs before each test method
+        [TestInitialize]
+        public void TestInit()
+        {
+            MessageBox.Show("Test Init Executed");
+        }
+
+        // Runs after each test method
+        [TestCleanup]
+        public void TestCleanup()
+        {
+            MessageBox.Show("Test Cleanup Executed");
+        }
+
+        [TestMethod]
+        public void SampleTest()
+        {
+            MessageBox.Show("Sample Test Executed");
+            Assert.AreEqual(1, 1);
+        }
 
         [TestMethod]
         public void LoginWithValidData()
